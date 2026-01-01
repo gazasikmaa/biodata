@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Gaza Ramadhan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABEL CSS (THEMING) --- */
+        :root {
+            --primary-color: #6c5ce7; /* Ungu Modern */
+            --secondary-color: #a29bfe;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --text-muted: #636e72;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Tema Gelap */
+        body.dark-mode {
+            --bg-color: #1e272e;
+            --card-bg: #2d3436;
+            --text-color: #dfe6e9;
+            --text-muted: #b2bec3;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- RESET DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        body.dark-mode nav {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 20px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-left: 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .profile-pic-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            min-height: 1.5em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--text-color);
+            animation: blink 1s infinite;
+        }
+
+        /* --- SECTIONS UMUM --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- ABOUT & STATS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .stats-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* --- HOBI & SKILL CARDS --- */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--card-bg);
+            margin-top: 50px;
+            color: var(--text-muted);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; } /* Sembunyikan menu di mobile untuk sederhana */
+        }
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <div class="logo">gazasikma<span style="color:var(--text-color);"></div>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#about">Tentang</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#experience">Pengalaman</a>
+        </div>
+        <div class="theme-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i>
+        </div>
+    </nav>
+
+
+    <header id="home">
+        <div class="hero-content">
+            <div class="profile-pic-container">
+               
+                <img src="http://gazasikma.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-01-at-13.53.45.jpeg" alt="Foto Profil" class="profile-pic">
+            </div>
+            <h1>Halo, Saya Gaza!</h1>
+            <div class="typewriter">Saya seorang <span id="typing-text"></span><span class="cursor">|</span></div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tentang Saya -->
+    <section id="about" class="hidden">
+        <h2>Tentang Saya</h2>
+        <div class="about-grid">
+            <div>
+                <p>Halo! Nama saya <strong>Muhammad Gaza Ramadhan</strong>. Saya adalah seorang pelajar yang bersemangat berusia 15 tahun.</p>
+                <br>
+                <p>Saya suka menjelajahi hal baru, terutama di dunia teknologi dan olahraga. Meski masih muda, saya percaya bahwa usia bukan penghalang untuk berkarya dan berprestasi.</p>
+            </div>
+            <div class="stats-box">
+                <i class="fas fa-hourglass-half" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 10px;"></i>
+                <p>Umur Saya</p>
+                <div class="stat-number" id="age-display">15</div>
+                <p>Tahun</p>
+                <small id="time-lived" style="color: var(--text-muted);">Loading...</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian & Hobi -->
+    <section id="skills" class="hidden">
+        <h2>Minat & Bakat</h2>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fas fa-futbol"></i>
+                <h3>Futsal</h3>
+                <p>Posisi Playmaker (No. 10). Saya suka bermain tim dan strategi.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Teknologi</h3>
+                <p>Tertarik belajar coding, website, dan dunia digital.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-book-open"></i>
+                <h3>Belajar</h3>
+                <p>Selalu ingin tahu hal baru dan tidak mudah menyerah.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Organisasi</h3>
+                <p>Aktif dalam kegiatan sekolah dan komunitas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="hidden">
+        <h2>Pengalaman & Pendidikan</h2>
+        <div class="cards-container">
+            <div class="card" style="text-align: left;">
+                <h3><i class="fas fa-school"></i> Pendidikan</h3>
+                <p style="color: var(--primary-color); font-weight: bold;">SMA / SMK</p>
+                <p>Siswa Highschool 1 di Pesantren Sintesa</p>
+                <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                <p style="color: var(--primary-color); font-weight: bold;">SMP</p>
+                <p>Lulus dengan nilai cukup memuaskan.</p>
+            </div>
+            <div class="card" style="text-align: left;">
+                <h3><i class="fas fa-trophy"></i> Prestasi & Kegiatan</h3>
+                <p><strong>Pemain Futsal Sekolah</strong></p>
+                <p>Mengikuti berbagai turnamen antar sekolah.</p>
+                <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                <p><strong>Organisasi OSIS / Pramuka</strong></p>
+                <p>Mengembangkan skill kepemimpinan.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Muhammad Gaza Ramadhan. Dibuat dengan <i class="fas fa-heart" style="color: red;"></i> dan Kode.</p>
+    </footer>
+
+    <script>
+        // 1. Efek Mengetik (Typewriter Effect)
+        const textElement = document.getElementById('typing-text');
+        const words = ["Pelajar", "Coder Pemula", "Pembisnis"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); // Tunggu sebelum hapus
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 100 : 200);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+      
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        const birthYear = 2010; 
+        const currentYear = new Date().getFullYear();
+        const age = currentYear - birthYear;
+        
+        document.getElementById('age-display').innerText = age;
+        document.getElementById('time-lived').innerText = `Sudah hidup sejak ${birthYear}`;
+    </script>
+</body>
+</html>
